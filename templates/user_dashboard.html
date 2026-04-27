@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberCore | Attack Detection</title>
+
+<style>
+
+:root{
+--primary:#064e3b;
+--accent:#fbbf24;
+--danger:#ef4444;
+--success:#22c55e;
+--border:#e2e8f0;
+--light:#f8fafc;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Roboto,Arial;
+}
+
+body{
+background-image:url("/static/images/1.jpg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+min-height:100vh;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:rgba(6,78,59,0.95);
+padding:0 40px;
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.brand{
+color:var(--accent);
+font-weight:800;
+text-decoration:none;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+/* PAGE */
+
+.container{
+padding:40px;
+max-width:1100px;
+margin:auto;
+}
+
+.page-header{
+text-align:center;
+margin-bottom:30px;
+}
+
+.page-header h1{
+color:white;
+font-size:30px;
+}
+
+/* GRID */
+
+.detection-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+/* CARD */
+
+.card{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* FORM */
+
+.input-group{
+margin-bottom:12px;
+}
+
+label{
+font-size:13px;
+font-weight:700;
+color:#064e3b;
+display:block;
+margin-bottom:4px;
+}
+
+input{
+width:100%;
+padding:10px;
+border:1px solid #ddd;
+border-radius:8px;
+font-size:14px;
+transition:border-color 0.2s;
+}
+
+input:focus{
+border-color:#064e3b;
+outline:none;
+box-shadow:0 0 0 3px rgba(6,78,59,0.08);
+}
+
+.btn-detect{
+width:100%;
+padding:14px;
+background:#064e3b;
+color:white;
+border:none;
+border-radius:8px;
+font-weight:700;
+cursor:pointer;
+margin-top:10px;
+font-size:15px;
+transition:background 0.2s;
+}
+
+.btn-detect:hover{
+background:#065f46;
+}
+
+/* ALERT BANNER */
+
+.alert-banner{
+display:none;
+background:#fef2f2;
+border:1.5px solid #ef4444;
+border-left:5px solid #ef4444;
+border-radius:10px;
+padding:14px 18px;
+margin-bottom:16px;
+animation:slideDown 0.3s ease;
+}
+
+.alert-banner.show{
+display:flex;
+align-items:flex-start;
+gap:12px;
+}
+
+@keyframes slideDown{
+from{opacity:0;transform:translateY(-8px)}
+to{opacity:1;transform:none}
+}
+
+.alert-banner-icon{
+font-size:20px;
+flex-shrink:0;
+margin-top:1px;
+}
+
+.alert-banner-title{
+font-weight:700;
+color:#b91c1c;
+font-size:14px;
+margin-bottom:6px;
+}
+
+.alert-banner-body{
+font-size:13px;
+color:#7f1d1d;
+line-height:1.6;
+}
+
+.alert-sender{
+display:inline-block;
+background:#fee2e2;
+border:1px solid #fca5a5;
+border-radius:6px;
+padding:4px 10px;
+font-family:'Courier New', monospace;
+font-size:13px;
+font-weight:700;
+color:#b91c1c;
+margin-top:4px;
+letter-spacing:0.02em;
+}
+
+/* RESULT BOX */
+
+.result-box{
+padding:20px 25px;
+border-radius:12px;
+font-weight:700;
+font-size:18px;
+display:flex;
+align-items:flex-start;
+gap:14px;
+}
+
+.result-icon{
+font-size:28px;
+flex-shrink:0;
+}
+
+.result-text{
+flex:1;
+}
+
+.result-label{
+font-size:18px;
+font-weight:700;
+}
+
+.result-source{
+font-size:12px;
+font-weight:400;
+margin-top:5px;
+opacity:0.8;
+font-family:'Courier New', monospace;
+}
+
+.attack{
+background:#fee2e2;
+color:#b91c1c;
+border:2px solid #ef4444;
+animation:flashBorder 1s ease 3;
+}
+
+@keyframes flashBorder{
+0%,100%{border-color:#ef4444;}
+50%{border-color:#b91c1c;}
+}
+
+.normal{
+background:#ecfdf5;
+color:#15803d;
+border:2px solid #22c55e;
+}
+
+/* ERROR BOX */
+
+.error-box{
+background:#fef3c7;
+border:1.5px solid #f59e0b;
+border-left:5px solid #f59e0b;
+border-radius:10px;
+padding:14px 18px;
+margin-bottom:16px;
+font-size:13px;
+color:#92400e;
+display:flex;
+align-items:flex-start;
+gap:10px;
+}
+
+/* RECOMMENDATIONS */
+
+.recommendations{
+margin-top:20px;
+background:#f8fafc;
+padding:18px 20px;
+border-radius:10px;
+border:1px solid #e2e8f0;
+}
+
+.recommendations h4{
+font-size:13px;
+font-weight:700;
+color:#064e3b;
+margin-bottom:12px;
+}
+
+.recommendations ul{
+padding-left:0;
+list-style:none;
+}
+
+.recommendations li{
+margin-bottom:8px;
+padding:8px 12px;
+background:white;
+border-radius:7px;
+border:1px solid #e2e8f0;
+font-size:13px;
+color:#374151;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.recommendations li::before{
+content:"→";
+color:#064e3b;
+font-weight:700;
+flex-shrink:0;
+}
+
+/* REFERENCE TABLE */
+
+.ref-box{
+background:#f0fdf4;
+border:1px solid #bbf7d0;
+border-left:4px solid #16a34a;
+border-radius:10px;
+padding:14px 16px;
+margin-bottom:20px;
+}
+
+.ref-title{
+font-size:12px;
+font-weight:700;
+color:#15803d;
+text-transform:uppercase;
+letter-spacing:0.05em;
+margin-bottom:10px;
+}
+
+.ref-table{
+width:100%;
+border-collapse:collapse;
+font-size:11px;
+}
+
+.ref-table th{
+text-align:left;
+color:#64748b;
+font-weight:700;
+padding:4px 6px;
+border-bottom:1px solid #d1fae5;
+white-space:nowrap;
+}
+
+.ref-table td{
+padding:5px 6px;
+border-bottom:1px solid #f0fdf4;
+color:#374151;
+white-space:nowrap;
+}
+
+.ref-table tr:last-child td{border:none;}
+
+.ref-badge{
+display:inline-block;
+padding:2px 7px;
+border-radius:4px;
+font-size:10px;
+font-weight:700;
+}
+
+.normal-badge{background:#dcfce7;color:#166534;}
+.ddos-badge{background:#fee2e2;color:#991b1b;}
+.mitm-badge{background:#fef3c7;color:#92400e;}
+.brute-badge{background:#ffedd5;color:#9a3412;}
+.malware-badge{background:#fce7f3;color:#9d174d;}
+
+.ref-note{
+font-size:10px;
+color:#6b7280;
+margin-top:8px;
+font-style:italic;
+}
+
+.empty{
+padding:40px;
+text-align:center;
+color:#94a3b8;
+border:2px dashed #ddd;
+border-radius:10px;
+}
+
+/* RESULT STATS ROW — sender, packets dropped, attack type */
+
+.result-stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin-top:14px;
+margin-bottom:4px;
+}
+
+.stat-item{
+background:#f8fafc;
+border:1px solid #e2e8f0;
+border-radius:8px;
+padding:10px 12px;
+}
+
+.stat-label{
+font-size:10px;
+font-weight:700;
+text-transform:uppercase;
+letter-spacing:0.05em;
+color:#94a3b8;
+margin-bottom:4px;
+}
+
+.stat-value{
+font-size:13px;
+font-weight:700;
+color:#1e293b;
+word-break:break-all;
+}
+
+.mono-val{
+font-family:'Courier New',monospace;
+font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="/" class="brand">🛡️ CYBER_CORE</a>
+  <div class="nav-links">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/prediction">Prediction</a>
+    <a href="/profile">Profile</a>
+  </div>
+  <a href="/logout" style="color:red;font-weight:700;text-decoration:none;">Logout</a>
+</nav>
+
+
+<div class="container">
+
+  <div class="page-header">
+    <h1>Attack Detection Engine</h1>
+    <p style="color:white;">AI-based Intrusion Detection System</p>
+  </div>
+
+  <div class="detection-grid">
+
+    <!-- INPUT FORM -->
+    <div class="card">
+
+      <!-- Reference table so users enter correct values (Spoofing removed) -->
+      <div class="ref-box">
+        <div class="ref-title">Test Value Reference</div>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Attack Type</th>
+              <th>packet_size</th>
+              <th>request_rate</th>
+              <th>auth_failed</th>
+              <th>encrypted</th>
+              <th>throughput</th>
+              <th>delay_time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="ref-normal">
+              <td><span class="ref-badge normal-badge">Normal</span></td>
+              <td>400–899</td><td>10–79</td><td>0</td><td>1</td><td>40–70</td><td>1–7</td>
+            </tr>
+            <tr class="ref-attack">
+              <td><span class="ref-badge ddos-badge">DDoS</span></td>
+              <td>1000–1499</td><td>220–399</td><td>0</td><td>0</td><td>90–149</td><td>20–49</td>
+            </tr>
+            <tr class="ref-attack">
+              <td><span class="ref-badge mitm-badge">MITM</span></td>
+              <td>900–1199</td><td>100–179</td><td>0</td><td>0</td><td>70–109</td><td>12–24</td>
+            </tr>
+            <tr class="ref-attack">
+              <td><span class="ref-badge brute-badge">BruteForce</span></td>
+              <td>600–999</td><td>140–239</td><td>5–14</td><td>0</td><td>50–89</td><td>8–19</td>
+            </tr>
+            <tr class="ref-attack">
+              <td><span class="ref-badge malware-badge">Malware</span></td>
+              <td>700–1199</td><td>90–159</td><td>1–4</td><td>0–1</td><td>60–99</td><td>6–17</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ref-note">Use sender_address from the dataset pool, e.g. 192.168.1.94 · packets_received ≈ request_rate − 3</div>
+      </div>
+
+      <form method="POST">
+
+        <div class="input-group">
+          <label>Packet Size (bytes)</label>
+          <input type="number" name="packet_size" placeholder="e.g. 500" required>
+        </div>
+
+        <div class="input-group">
+          <label>Protocol (0=TCP | 1=UDP | 2=ICMP)</label>
+          <input type="number" name="protocol" placeholder="0, 1 or 2" min="0" max="2" required>
+        </div>
+
+        <div class="input-group">
+          <label>Failed Auth Attempts</label>
+          <input type="number" name="auth_failed" placeholder="e.g. 3" min="0" required>
+        </div>
+
+        <div class="input-group">
+          <label>Request Rate (req/s)</label>
+          <input type="number" step="0.01" name="request_rate" placeholder="e.g. 50" required>
+        </div>
+
+        <div class="input-group">
+          <label>Encrypted (0=No | 1=Yes)</label>
+          <input type="number" name="encrypted" placeholder="0 or 1" min="0" max="1" required>
+        </div>
+
+        <div class="input-group">
+          <label>Sender Address</label>
+          <input type="text" name="sender_address" placeholder="e.g. 192.168.1.10" required>
+        </div>
+
+        <div class="input-group">
+          <label>Throughput (Mbps)</label>
+          <input type="number" step="0.01" name="throughput" placeholder="e.g. 50.0" required>
+        </div>
+
+        <div class="input-group">
+          <label>Delay Time (seconds)</label>
+          <input type="number" step="0.001" name="delay_time" placeholder="e.g. 0.1" required>
+        </div>
+
+        <div class="input-group">
+          <label>Packets Received</label>
+          <input type="number" name="packets_received" placeholder="e.g. 1000" required id="packets_received_input">
+        </div>
+
+        <!-- packets_dropped is auto-calculated from request_rate — not entered manually -->
+        <input type="hidden" name="packets_dropped" id="packets_dropped_hidden" value="0">
+
+        <button class="btn-detect" type="submit">⚡ Run Detection Scan</button>
+
+      </form>
+    </div>
+
+
+    <!-- RESULT PANEL -->
+    <div class="card">
+
+      <h3 style="color:#064e3b;margin-bottom:15px;">Detection Result</h3>
+
+      {% if error %}
+      <div class="error-box">
+        <span style="font-size:18px;flex-shrink:0;">⚠️</span>
+        <div>{{ error }}</div>
+      </div>
+      {% endif %}
+
+      {% if prediction %}
+
+        <!-- Red alert banner — only shown on attack -->
+        <div class="alert-banner {% if alert %}show{% endif %}">
+          <div class="alert-banner-icon">🚨</div>
+          <div>
+            <div class="alert-banner-title">Intrusion Alert — Immediate Action Required</div>
+            <div class="alert-banner-body">
+              Malicious traffic flagged from sender:<br>
+              <span class="alert-sender">{{ sender_address }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result box -->
+        <div class="result-box {% if alert %}attack{% else %}normal{% endif %}">
+          <span class="result-icon">{% if alert %}🚨{% else %}✅{% endif %}</span>
+          <div class="result-text">
+            <div class="result-label">{{ prediction }}</div>
+            {% if sender_address %}
+            <div class="result-source">Source IP: {{ sender_address }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Stats row: sender address + packets dropped displayed together -->
+        {% if alert %}
+        <div class="result-stats">
+          <div class="stat-item">
+            <div class="stat-label">Sender Address</div>
+            <div class="stat-value mono-val">{{ sender_address }}</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Packets Dropped</div>
+            <div class="stat-value" style="color:#b91c1c;">{{ packets_dropped }}</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Attack Type</div>
+            <div class="stat-value" style="color:#b91c1c;">{{ attack_type }}</div>
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Recommendations -->
+        {% if recommendations %}
+        <div class="recommendations">
+          <h4>🔐 Security Recommendations</h4>
+          <ul>
+            {% for rec in recommendations %}
+            <li>{{ rec }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+      {% else %}
+
+        <div class="empty">
+          📡 Awaiting telemetry input...<br>
+          <small style="font-size:12px;margin-top:8px;display:block;">
+            Fill in the form and click Run Detection Scan
+          </small>
+        </div>
+
+      {% endif %}
+
+    </div>
+    <!-- end result panel -->
+
+  </div>
+  <!-- end detection-grid -->
+
+</div>
+<!-- end container -->
+
+
+<!-- Auto-calculate packets_dropped from request_rate before form submits -->
+<script>
+document.querySelector('form').addEventListener('submit', function() {
+  var rate    = parseFloat(document.querySelector('[name="request_rate"]').value) || 0;
+  var dropped = Math.round(rate * 0.15);   // estimate: ~15% drop rate under load
+  document.getElementById('packets_dropped_hidden').value = dropped;
+});
+</script>
+
+<!-- Alert sound — plays automatically when attack is detected -->
+{% if alert %}
+<audio autoplay>
+  <source src="/static/sounds/alert.mp3" type="audio/mpeg">
+</audio>
+{% endif %}
+
+</body>
+</html>

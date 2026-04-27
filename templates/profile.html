@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberCore | User Profile</title>
+    <style>
+        :root {
+            --primary: #064e3b;
+            --accent: #fbbf24;
+            --dark: #111827;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --text-muted: #64748b;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            background-image: url("/static/images/1.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* --- Navigation --- */
+        .navbar {
+            background: rgba(6, 78, 59, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand { color: var(--accent); font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+        /* --- Profile Layout --- */
+        .container {
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .profile-header {
+            background: var(--primary);
+            padding: 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 3rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            border: 4px solid rgba(255,255,255,0.2);
+        }
+
+        .profile-header h2 {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        .profile-body {
+            padding: 40px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .info-item {
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 15px;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.05rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .security-footer {
+            background: #f8fafc;
+            padding: 25px 40px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-back {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover { color: #065f46; }
+
+        .lock-status {
+            font-size: 0.85rem;
+            color: #059669;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="brand">🛡️ CYBER_CORE</a>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/prediction">Prediction</a>
+            <a href="/analysis">Analysis</a>
+            <a href="/profile" class="active">Profile</a>
+        </div>
+        <a href="/logout" style="color: #ef4444; text-decoration: none; font-size: 0.85rem; font-weight: 700;">Logout</a>
+    </nav>
+
+    <div class="container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    {{ user[1][0] | upper }}
+                </div>
+                <h2>{{ user[1] }}</h2>
+                <span class="badge">Verified Analyst</span>
+            </div>
+
+            <div class="profile-body">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Identity ID</span>
+                        <div class="info-value">#{{ user[0] }}</div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email Address</span>
+                        <div class="info-value">{{ user[3] }}</div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Primary Phone</span>
+                        <div class="info-value">{{ user[5] }}</div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Geographic Location</span>
+                        <div class="info-value">{{ user[4] }}</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; padding: 20px; border-radius: 12px; background: #fffbeb; border: 1px solid #fef3c7;">
+                    <h4 style="color: #92400e; font-size: 0.9rem; margin-bottom: 5px;">🗝️ Security Protocol</h4>
+                    <p style="color: #b45309; font-size: 0.8rem; line-height: 1.5;">
+                        Your profile data is encrypted using AES-256 standards. If any of this information is incorrect, please contact the system administrator to initiate an identity update request.
+                    </p>
+                </div>
+            </div>
+
+            <div class="security-footer">
+                <a href="/dashboard" class="btn-back">← Back to Command Center</a>
+                <div class="lock-status">
+                    <span>🔒 End-to-End Encrypted</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

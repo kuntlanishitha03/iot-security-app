@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberCore | Crypto Lab</title>
+    <style>
+        :root {
+            --primary: #064e3b;
+            --accent: #fbbf24;
+            --dark: #111827;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --terminal: #1e293b;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            background-image: url("/static/images/1.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 260px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-group { padding: 20px 0; flex: 1; }
+
+        .nav-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover { color: white; background: rgba(255,255,255,0.05); }
+        .nav-item.active { background: var(--accent); color: var(--primary); font-weight: 700; }
+
+        /* --- Main Panel --- */
+        .main-panel { flex: 1; display: flex; flex-direction: column; }
+
+        .top-bar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        /* --- Content Area --- */
+        .content-scroll {
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        /* --- Form Elements --- */
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+            resize: none;
+            margin-bottom: 20px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.1);
+        }
+
+        /* --- Output Boxes --- */
+        .algo-result {
+            margin-bottom: 16px;
+            padding: 16px 18px;
+            background: var(--terminal);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .algo-result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .algo-result h4 {
+            color: var(--accent);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .copy-btn {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #94a3b8;
+            font-size: 11px;
+            padding: 3px 9px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .copy-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+
+        .algo-field {
+            margin-bottom: 6px;
+        }
+        .algo-field-label {
+            color: #64748b;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Consolas', monospace;
+            margin-bottom: 2px;
+        }
+        .algo-result p {
+            color: #e2e8f0;
+            font-family: 'Consolas', monospace;
+            font-size: 0.8rem;
+            word-break: break-all;
+            line-height: 1.5;
+            background: rgba(0,0,0,0.2);
+            padding: 6px 8px;
+            border-radius: 5px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .btn-logout { border: 1px solid #ef4444; color: #ef4444; font-size: 0.85rem; padding: 8px 20px; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">🛡️ CYBER_CORE</div>
+        <div class="nav-group">
+            <a href="/admin/dashboard" class="nav-item">🛠️ Admin Dashboard</a>
+            <a href="/admin/users" class="nav-item">👥 User Management</a>
+            <a href="/admin/upload" class="nav-item">📂 Upload Dataset</a>
+            <a href="/admin/split" class="nav-item">✂️ Preprocess & Split</a>
+            <a href="/admin/train" class="nav-item">🧠 ML Training</a>
+            <a href="/crypto" class="nav-item active">🔐 Crypto Lab</a>
+        </div>
+        <div style="padding: 20px; font-size: 0.7rem; color: rgba(255,255,255,0.4);">
+            ALGORITHM_SUITE: v4.2 <br> STATUS: ENCRYPTION_READY
+        </div>
+    </nav>
+
+    <div class="main-panel">
+        <header class="top-bar">
+            <div style="font-weight: 700; color: var(--primary);">CRYPTOGRAPHIC LABORATORY</div>
+            <div class="auth-group">
+                <a href="/admin/logout" class="btn btn-logout">Logout System</a>
+            </div>
+        </header>
+
+        <div class="content-scroll">
+            <div class="lab-grid">
+                
+                <div class="card">
+                    <h2>Encryption Sandbox</h2>
+                    <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 20px;">
+                        Input plaintext to analyze cipher conversions across multiple cryptographic standards.
+                    </p>
+                    <form method="post">
+                        <textarea name="data" placeholder="Type or paste sensitive data here..." required></textarea>
+                        <button type="submit" class="btn btn-primary">⚡ Execute Algorithm Suite</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>Cryptographic Outputs</h2>
+                    
+                    {% if result %}
+
+                        <div class="algo-result">
+                            <div class="algo-result-header">
+                                <h4>AES-128 (Symmetric · EAX mode)</h4>
+                                <button class="copy-btn" onclick="copyText('{{result.AES.cipher}}', this)">copy cipher</button>
+                            </div>
+                            <div class="algo-field">
+                                <div class="algo-field-label">ciphertext</div>
+                                <p>{{result.AES.cipher}}</p>
+                            </div>
+                            <div class="algo-field">
+                                <div class="algo-field-label">key (base64)</div>
+                                <p>{{result.AES.key}}</p>
+                            </div>
+                            <div class="algo-field">
+                                <div class="algo-field-label">nonce</div>
+                                <p>{{result.AES.nonce}}</p>
+                            </div>
+                        </div>
+
+                        <div class="algo-result">
+                            <div class="algo-result-header">
+                                <h4>DES (Legacy Symmetric · EAX mode)</h4>
+                                <button class="copy-btn" onclick="copyText('{{result.DES.cipher}}', this)">copy cipher</button>
+                            </div>
+                            <div class="algo-field">
+                                <div class="algo-field-label">ciphertext</div>
+                                <p>{{result.DES.cipher}}</p>
+                            </div>
+                            <div class="algo-field">
+                                <div class="algo-field-label">key (base64)</div>
+                                <p>{{result.DES.key}}</p>
+                            </div>
+                        </div>
+
+                        <div class="algo-result">
+                            <div class="algo-result-header">
+                                <h4>RSA-2048 (Asymmetric · OAEP)</h4>
+                                <button class="copy-btn" onclick="copyText('{{result.RSA.cipher}}', this)">copy cipher</button>
+                            </div>
+                            <div class="algo-field">
+                                <div class="algo-field-label">ciphertext</div>
+                                <p>{{result.RSA.cipher}}</p>
+                            </div>
+                        </div>
+
+                        <div class="algo-result">
+                            <div class="algo-result-header">
+                                <h4>ECC SECP256R1 (Digital Signature · SHA-256)</h4>
+                                <button class="copy-btn" onclick="copyText('{{result.ECC.signature}}', this)">copy sig</button>
+                            </div>
+                            <div class="algo-field">
+                                <div class="algo-field-label">signature</div>
+                                <p>{{result.ECC.signature}}</p>
+                            </div>
+                            <div class="algo-field">
+                                <div class="algo-field-label">public key (PEM)</div>
+                                <p>{{result.ECC.public_key[:60]}}...</p>
+                            </div>
+                        </div>
+
+                    {% else %}
+                        <div style="text-align: center; padding: 40px; color: #94a3b8; border: 2px dashed #e2e8f0; border-radius: 12px;">
+                            <span style="font-size: 2rem;">🛡️</span>
+                            <p style="margin-top: 10px; font-size: 0.85rem;">Enter text on the left and click Execute to see cipher outputs.</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+<script>
+function copyText(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'copied ✓';
+        btn.style.color = '#4ade80';
+        setTimeout(() => { btn.textContent = btn.textContent.includes('sig') ? 'copy sig' : 'copy cipher'; btn.style.color = ''; }, 2000);
+    });
+}
+</script>
+
+</body>
+</html>

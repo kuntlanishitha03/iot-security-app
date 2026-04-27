@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberCore | Admin Access</title>
+    <style>
+        :root {
+            --primary: #064e3b;
+            --accent: #fbbf24;
+            --dark: #111827;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            background-image: url("static/premium-security-cyber-digital-concept-abstract-technology-background-protect-system-innovation-for-business-illustration-vector.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 260px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-group { padding: 20px 0; flex: 1; }
+
+        .nav-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        .nav-item.active { background: var(--accent); color: var(--primary); font-weight: 700; }
+
+        /* --- Main Panel --- */
+        .main-panel { flex: 1; display: flex; flex-direction: column; }
+
+        .top-bar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .auth-group { display: flex; gap: 12px; }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .btn-login { color: var(--primary); }
+        .btn-reg { background: var(--primary); color: white; }
+        .btn-admin { border: 1px solid #cbd5e1; color: var(--dark); background: #f1f5f9; }
+
+        /* --- Split Layout Container --- */
+        .content-scroll {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .split-container {
+            display: flex;
+            background: white;
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- Left Side: Info --- */
+        .info-side {
+            flex: 1;
+            background: var(--primary);
+            color: white;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-side h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .info-side p {
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Right Side: Form --- */
+        .form-side {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-side h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #f8fafc;
+            outline: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .flash-msg {
+            color: #ef4444;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">🛡️ CYBER_CORE</div>
+        <div class="nav-group">
+            <a href="/" class="nav-item">🏠 System Portal</a>
+            <a href="/" class="nav-item">🌐 Home</a>
+            <a href="/login" class="nav-item">👤 User Login</a>
+            <a href="/register" class="nav-item">✍️ User Register</a>
+            <a href="/admin" class="nav-item active">🛠️ Admin Login</a>
+        </div>
+        <div style="padding: 20px; font-size: 0.7rem; color: rgba(255,255,255,0.4);">
+            v4.2.0-STABLE <br> 🔐 AES-256 | Zero Trust
+        </div>
+    </nav>
+
+    <div class="main-panel">
+        <header class="top-bar">
+            <h1 style="font-size: 1rem; color: var(--primary);">Secure Admin Gateway</h1>
+            <div class="auth-group">
+                <a href="/admin" class="btn btn-admin">Admin Dashboard</a>
+                <a href="/login" class="btn btn-login">Sign In</a>
+                <a href="/register" class="btn btn-reg">Create Account</a>
+            </div>
+        </header>
+
+        <div class="content-scroll">
+            <div class="split-container">
+                
+                <div class="info-side">
+                    <h2>Admin Console</h2>
+                    <p>Unauthorized access to this terminal is strictly prohibited. This portal manages the Cryptography-Driven Protection & Intelligence Framework.</p>
+                    <ul class="feature-list">
+                        <li>✅ RSA-4096 Encrypted Session</li>
+                        <li>✅ Real-time Audit Trail Logging</li>
+                        <li>✅ Hardware Identity Verification</li>
+                        <li>✅ Zero-Trust Authentication</li>
+                    </ul>
+                </div>
+
+                <div class="form-side">
+                    <h3>Verify Identity</h3>
+                    <form method="post">
+                        <div class="form-group">
+                            <input name="username" placeholder="Admin Username" required>
+                        </div>
+                        <div class="form-group">
+                            <input name="password" type="password" placeholder="Admin Password" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Initialize Admin Login</button>
+                    </form>
+
+                    {% for msg in get_flashed_messages() %}
+                    <p class="flash-msg">⚠️ {{msg}}</p>
+                    {% endfor %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

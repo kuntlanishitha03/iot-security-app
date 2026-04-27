@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberCore | User Login</title>
+    <style>
+        :root {
+            --primary: #064e3b;
+            --accent: #fbbf24;
+            --dark: #111827;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            background-image: url("static/premium-security-cyber-digital-concept-abstract-technology-background-protect-system-innovation-for-business-illustration-vector.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 260px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-group { padding: 20px 0; flex: 1; }
+
+        .nav-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover { color: white; background: rgba(255,255,255,0.05); }
+        .nav-item.active { background: var(--accent); color: var(--primary); font-weight: 700; }
+
+        /* --- Main Panel --- */
+        .main-panel { flex: 1; display: flex; flex-direction: column; }
+
+        .top-bar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .auth-group { display: flex; gap: 12px; }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .btn-login { color: var(--primary); font-weight: 700; }
+        .btn-reg { background: var(--primary); color: white; }
+        .btn-admin { border: 1px solid #cbd5e1; color: var(--dark); }
+
+        /* --- Split Layout Container --- */
+        .content-scroll {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .split-container {
+            display: flex;
+            background: white;
+            width: 100%;
+            max-width: 900px;
+            min-height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- Left Side: Welcome Info --- */
+        .info-side {
+            flex: 1;
+            background: var(--primary);
+            color: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .info-side h2 { font-size: 2.2rem; margin-bottom: 20px; }
+        .info-side p { line-height: 1.6; opacity: 0.8; margin-bottom: 30px; }
+        
+        .security-tag {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        /* --- Right Side: User Form --- */
+        .form-side {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-side h3 { font-size: 1.6rem; color: var(--dark); margin-bottom: 10px; }
+        .subtitle { color: #64748b; font-size: 0.9rem; margin-bottom: 30px; }
+
+        .form-group { margin-bottom: 20px; }
+        
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #f8fafc;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--primary); outline: none; background: white; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .footer-links { text-align: center; font-size: 0.85rem; color: #64748b; }
+        .footer-links a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+        .flash-msg {
+            color: #b91c1c;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            text-align: center;
+            background: #fef2f2;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #fca5a5;
+            border-left: 4px solid #ef4444;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .flash-msg::before { content: "⚠"; font-size: 16px; flex-shrink: 0; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">🛡️ CYBER_CORE</div>
+        <div class="nav-group">
+            <a href="/" class="nav-item">🏠 System Portal</a>
+            <a href="/" class="nav-item">🌐 Home</a>
+            <a href="/login" class="nav-item active">👤 User Login</a>
+            <a href="/register" class="nav-item">✍️ User Register</a>
+            <a href="/admin" class="nav-item">🛠️ Admin Login</a>
+        </div>
+        <div style="padding: 20px; font-size: 0.7rem; color: rgba(255,255,255,0.4);">
+            v4.2.0-STABLE <br> 🔐 AES-256 | Zero Trust
+        </div>
+    </nav>
+
+    <div class="main-panel">
+        <header class="top-bar">
+            <div style="font-weight: 700; color: var(--primary);">USER_AUTH_GATEWAY</div>
+            <div class="auth-group">
+                <a href="/admin" class="btn btn-admin">Admin Dashboard</a>
+                <a href="/login" class="btn btn-login">Sign In</a>
+                <a href="/register" class="btn btn-reg">Create Account</a>
+            </div>
+        </header>
+
+        <div class="content-scroll">
+            <div class="split-container">
+                
+                <div class="info-side">
+                    <div class="security-tag">Secure Environment</div>
+                    <h2>Welcome Back to CyberCore.</h2>
+                    <p>Enter your credentials to access your protected dashboard and encrypted data vaults.</p>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; font-size: 0.85rem;">
+                        ℹ️ Your session is protected with End-to-End Encryption.
+                    </div>
+                </div>
+
+                <div class="form-side">
+                    <h3>User Login</h3>
+                    <p class="subtitle">Please enter your account details.</p>
+
+                    {% for msg in get_flashed_messages() %}
+                    <p class="flash-msg">{{msg}}</p>
+                    {% endfor %}
+
+                    <form method="post">
+                        <div class="form-group">
+                            <input name="username" placeholder="Username" required>
+                        </div>
+                        <div class="form-group">
+                            <input name="password" type="password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Sign In</button>
+                    </form>
+
+                    <div class="footer-links">
+                        New User? <a href="/register">Create an account</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

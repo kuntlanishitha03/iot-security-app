@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberCore | User Registration</title>
+    <style>
+        :root {
+            --primary: #064e3b;
+            --accent: #fbbf24;
+            --dark: #111827;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            background-image: url("static/premium-security-cyber-digital-concept-abstract-technology-background-protect-system-innovation-for-business-illustration-vector.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 260px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-group { padding: 20px 0; flex: 1; }
+
+        .nav-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover { color: white; background: rgba(255,255,255,0.05); }
+        .nav-item.active { background: var(--accent); color: var(--primary); font-weight: 700; }
+
+        /* --- Main Panel --- */
+        .main-panel { flex: 1; display: flex; flex-direction: column; }
+
+        .top-bar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .auth-group { display: flex; gap: 12px; }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .btn-login { color: var(--primary); }
+        .btn-reg { background: var(--primary); color: white; font-weight: 700; }
+        .btn-admin { border: 1px solid #cbd5e1; color: var(--dark); }
+
+        /* --- Split Layout Container --- */
+        .content-scroll {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .split-container {
+            display: flex;
+            background: white;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 600px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* --- Left Side: Branding --- */
+        .info-side {
+            flex: 0.8;
+            background: var(--primary);
+            color: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-side h2 { font-size: 2.2rem; margin-bottom: 20px; color: var(--accent); }
+        .info-side p { line-height: 1.6; opacity: 0.8; margin-bottom: 30px; }
+        
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        /* --- Right Side: Registration Form --- */
+        .form-side {
+            flex: 1.2;
+            padding: 50px;
+            background: white;
+            overflow-y: auto;
+        }
+
+        .form-side h3 { font-size: 1.8rem; color: var(--dark); margin-bottom: 5px; }
+        .subtitle { color: #64748b; font-size: 0.9rem; margin-bottom: 25px; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group.full-width { grid-column: span 2; }
+        
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #f8fafc;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        input:focus { border-color: var(--primary); outline: none; background: white; box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.05); }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover { background: #065f46; transform: translateY(-1px); }
+
+        .footer-links { text-align: center; font-size: 0.85rem; color: #64748b; }
+        .footer-links a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+        .flash-msg {
+            color: #b91c1c;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            background: #fef2f2;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #fca5a5;
+            border-left: 4px solid #ef4444;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            grid-column: span 2;
+        }
+        .flash-msg::before { content: "⚠"; font-size: 16px; flex-shrink: 0; }
+
+        .flash-success {
+            color: #15803d;
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-left: 4px solid #22c55e;
+        }
+        .flash-success::before { content: "✓"; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">🛡️ CYBER_CORE</div>
+        <div class="nav-group">
+            <a href="/" class="nav-item">🏠 System Portal</a>
+            <a href="/" class="nav-item">🌐 Home</a>
+            <a href="/login" class="nav-item">👤 User Login</a>
+            <a href="/register" class="nav-item active">✍️ User Register</a>
+            <a href="/admin" class="nav-item">🛠️ Admin Login</a>
+        </div>
+        <div style="padding: 20px; font-size: 0.7rem; color: rgba(255,255,255,0.4);">
+            v4.2.0-STABLE <br> 🔐 Zero Trust Infrastructure
+        </div>
+    </nav>
+
+    <div class="main-panel">
+        <header class="top-bar">
+            <div style="font-weight: 700; color: var(--primary);">REGISTRATION_CENTRAL</div>
+            <div class="auth-group">
+                <a href="/admin" class="btn btn-admin">Admin Dashboard</a>
+                <a href="/login" class="btn btn-login">Sign In</a>
+                <a href="/register" class="btn btn-reg">Create Account</a>
+            </div>
+        </header>
+
+        <div class="content-scroll">
+            <div class="split-container">
+                
+                <div class="info-side">
+                    <h2>Join the Core.</h2>
+                    <p>Create your identity within our secure framework to begin managing your encrypted assets.</p>
+                    
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <span>Create your unique identifier</span>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <span>Setup cryptographic vault</span>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <span>Establish secure tunnel</span>
+                    </div>
+                </div>
+
+                <div class="form-side">
+                    <h3>User Registration</h3>
+                    <p class="subtitle">Complete the form to initialize your account.</p>
+
+                    <form method="post" class="form-grid">
+                        {% for msg in get_flashed_messages() %}
+                        <div class="flash-msg">{{ msg }}</div>
+                        {% endfor %}
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input name="username" placeholder="Username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input name="password" type="password" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Email Address</label>
+                            <input name="email" type="email" placeholder="email@cybercore.io" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Physical Address</label>
+                            <input name="address" placeholder="123 Secure St, Digital City" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Phone Number</label>
+                            <input name="phone" placeholder="+1 (555) 000-0000" required>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn-submit">Register Account</button>
+                            <div class="footer-links">
+                                Already Registered? <a href="/login">Sign in here</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

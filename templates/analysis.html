@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberCore | Dataset Analysis</title>
+    <style>
+        :root {
+            --primary: #064e3b;
+            --accent: #fbbf24;
+            --dark: #111827;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --text-main: #334155;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            background-image: url("static/premium-security-cyber-digital-concept-abstract-technology-background-protect-system-innovation-for-business-illustration-vector.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* --- Navigation --- */
+        .navbar {
+            background: rgba(6, 78, 59, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand { color: var(--accent); font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+        /* --- Layout --- */
+        .container {
+            padding: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header-box {
+            margin-bottom: 30px;
+        }
+
+        .header-box h1 { color: var(--primary); font-size: 2rem; }
+        .header-box p { color: #64748b; margin-top: 5px; }
+
+        /* --- Data Table Styling --- */
+        .analysis-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        .analysis-card h2 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-container {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--primary);
+            text-align: left;
+            padding: 15px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        .col-tag {
+            background: #ecfdf5;
+            color: #065f46;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: 'Consolas', monospace;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        /* --- Feature Importance UI --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-box h4 {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .btn-back:hover { text-decoration: underline; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="brand">🛡️ CYBER_CORE</a>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/prediction">Prediction</a>
+            <a href="/analysis" class="active">Analysis</a>
+            <a href="/profile">Profile</a>
+        </div>
+        <a href="/logout" style="color: #ef4444; text-decoration: none; font-size: 0.85rem; font-weight: 700;">Logout</a>
+    </nav>
+
+    <div class="container">
+        <div class="header-box">
+            <h1>Feature Intelligence</h1>
+            <p>Comprehensive breakdown of dataset parameters and heuristic significance.</p>
+        </div>
+
+        <div class="analysis-card">
+            <h2>📖 Dataset Column Glossary</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30%;">Parameter (Column)</th>
+                            <th>Description & Heuristic Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for col, desc in columns.items() %}
+                        <tr>
+                            <td><span class="col-tag">{{col}}</span></td>
+                            <td>{{desc}}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="analysis-card">
+                <h2>📈 Model Focus</h2>
+                <div class="stat-box">
+                    <h4>Primary Algorithm</h4>
+                    <p style="font-weight: 700; color: var(--dark);">Random Forest Classifier</p>
+                    <p style="font-size: 0.8rem; color: #64748b; margin-top: 5px;">Utilized for non-linear relationship detection in packet flow.</p>
+                </div>
+            </div>
+            <div class="analysis-card">
+                <h2>🔍 Observation</h2>
+                <p style="font-size: 0.9rem; color: #64748b; line-height: 1.6;">
+                    Initial feature analysis suggests that <b>Request Rate</b> and <b>Auth Failed</b> carry the highest weights in predicting malicious intent.
+                </p>
+            </div>
+        </div>
+
+        
+
+        <a href="/dashboard" class="btn-back">← Return to Command Center</a>
+    </div>
+
+</body>
+</html>

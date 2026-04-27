@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberCore | User Intelligence</title>
+    <style>
+        :root {
+            --primary: #064e3b;
+            --accent: #fbbf24;
+            --dark: #111827;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --text-muted: #64748b;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            background-image: url("/static/images/1.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* --- Global Navigation --- */
+        .navbar {
+            background: rgba(6, 78, 59, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .brand {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a.active {
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 5px;
+        }
+
+        .logout-btn {
+            background: transparent;
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            padding: 6px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* --- Dashboard Content --- */
+        .container {
+            padding: 60px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .welcome-header {
+            margin-bottom: 40px;
+        }
+
+        .welcome-header h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .welcome-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: #475569;
+        }
+
+        .feature-item:last-child { border-bottom: none; }
+
+        .feature-icon {
+            background: #f1f5f9;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 1.2rem;
+        }
+
+        .user-status {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info b {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .pulse {
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 0 rgba(34, 197, 94, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="brand">🛡️ CYBER_CORE</a>
+        <div class="nav-links">
+            <a href="/" class="active">Home</a>
+            <a href="/prediction">Prediction</a>
+            <a href="/analysis">Analysis</a>
+            <a href="/profile">Profile</a>
+        </div>
+        <a href="/logout" class="logout-btn">Logout System</a>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-header">
+            <h1>Intelligence Command Center</h1>
+            <p>Monitor, predict, and secure your cryptographic infrastructure.</p>
+        </div>
+
+        <div class="grid-layout">
+            <div class="card">
+                <h2>Welcome to Your Dashboard</h2>
+                <p style="line-height: 1.6; color: #64748b;">
+                    Your account is equipped with advanced threat detection modules. Use the navigation to access real-time predictive modeling or review historic attack patterns.
+                </p>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">🔍</div>
+                        <div><strong>Threat Prediction</strong><br><small>Detect anomalies using SVM and Random Forest.</small></div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <div><strong>In-depth Analysis</strong><br><small>Review feature importance and dataset metrics.</small></div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">👤</div>
+                        <div><strong>Identity Control</strong><br><small>Update your security credentials and profile.</small></div>
+                    </div>
+                </div>
+
+                <div class="user-status">
+                    <div class="user-info">
+                        <span style="font-size: 0.8rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Authorized User</span><br>
+                        <b>{{ session['user'] }}</b>
+                    </div>
+                    <div style="font-size: 0.85rem; color: #059669; font-weight: 600;">
+                        <span class="pulse"></span> Active Session
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="background: var(--primary); color: white;">
+                <h2 style="color: var(--accent); border-left-color: var(--accent);">System Alerts</h2>
+                <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 20px;">Current operational status.</p>
+
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.1); display:flex; align-items:flex-start; gap:12px;">
+                    <span style="font-size:18px; flex-shrink:0;">✅</span>
+                    <div>
+                        <div style="font-weight:bold; color: var(--accent); font-size:13px; margin-bottom:3px;">AES-256 Encryption</div>
+                        <div style="font-size: 0.82rem; color:rgba(255,255,255,0.7);">All data channels are actively encrypted.</div>
+                    </div>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.1); display:flex; align-items:flex-start; gap:12px;">
+                    <span style="font-size:18px; flex-shrink:0;">🧠</span>
+                    <div>
+                        <div style="font-weight:bold; color: var(--accent); font-size:13px; margin-bottom:3px;">IDS Models Ready</div>
+                        <div style="font-size: 0.82rem; color:rgba(255,255,255,0.7);">RF · SVM · GB · NB · LR models loaded.</div>
+                    </div>
+                </div>
+
+                <div style="background: rgba(251,191,36,0.1); padding: 15px; border-radius: 8px; border: 1px solid rgba(251,191,36,0.3); display:flex; align-items:flex-start; gap:12px;">
+                    <span style="font-size:18px; flex-shrink:0;">⚡</span>
+                    <div>
+                        <div style="font-weight:bold; color: var(--accent); font-size:13px; margin-bottom:3px;">Run a Prediction</div>
+                        <div style="font-size: 0.82rem; color:rgba(255,255,255,0.7);">Submit network telemetry to detect intrusions in real time.</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 24px; text-align: center;">
+                    <a href="/prediction" style="color: var(--accent); text-decoration: none; font-weight: bold; font-size: 0.9rem;">Run New Prediction →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberCore | Upload Dataset</title>
+    <style>
+        :root {
+            --primary: #064e3b;
+            --accent: #fbbf24;
+            --dark: #111827;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --success: #059669;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            background-image: url("/static/images/1.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 260px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-group { padding: 20px 0; flex: 1; }
+
+        .nav-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover { color: white; background: rgba(255,255,255,0.05); }
+        .nav-item.active { background: var(--accent); color: var(--primary); font-weight: 700; }
+
+        /* --- Main Panel --- */
+        .main-panel { flex: 1; display: flex; flex-direction: column; }
+
+        .top-bar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+        }
+        .btn-logout { border: 1px solid #ef4444; color: #ef4444; background: transparent; }
+        .btn-logout:hover { background: #ef4444; color: white; }
+        
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { opacity: 0.9; }
+
+        /* --- Content Area --- */
+        .content-scroll {
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .section-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+            margin-bottom: 30px;
+        }
+
+        .section-card h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        /* --- Form & Table Styles --- */
+        input[type="file"] {
+            padding: 10px;
+            border: 1px dashed var(--border);
+            width: 100%;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background: #f9fafb;
+        }
+
+        .flash-msg {
+            padding: 15px;
+            background: #ecfdf5;
+            color: var(--success);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .table-container {
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            color: #475569;
+        }
+
+        tr:hover { background: #f8fafc; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">🛡️ CYBER_CORE</div>
+        <div class="nav-group">
+            <a href="/admin/dashboard" class="nav-item">🛠️ Admin Dashboard</a>
+            <a href="/admin/users" class="nav-item">👥 User Management</a>
+            <a href="/admin/upload" class="nav-item active">📂 Upload Dataset</a>
+            <a href="/admin/split" class="nav-item">✂️ Preprocess & Split</a>
+            <a href="/admin/train" class="nav-item">🧠 ML Training</a>
+            <a href="/crypto" class="nav-item">🔐 Crypto Lab</a>
+        </div>
+        <div style="padding: 20px; font-size: 0.7rem; color: rgba(255,255,255,0.4);">
+            ADMIN SESSION ACTIVE <br> 🔑 ROOT_ACCESS
+        </div>
+    </nav>
+
+    <div class="main-panel">
+        <header class="top-bar">
+            <div style="font-weight: 700; color: var(--primary);">DATA ACQUISITION ENGINE</div>
+            <div class="auth-group">
+                <a href="/admin/logout" class="btn btn-logout">Logout System</a>
+            </div>
+        </header>
+
+        <div class="content-scroll">
+            <div class="section-card">
+                <h2>Upload Intelligence Dataset</h2>
+                <p style="color: #64748b; margin-bottom: 20px;">Provide raw CSV or JSON data for cryptographic analysis and model training.</p>
+
+                <form method="POST" enctype="multipart/form-data">
+                    <input type="file" name="dataset" required>
+                    <br>
+                    <button type="submit" class="btn btn-primary">🚀 Begin Upload Sequence</button>
+                </form>
+
+                {% with messages = get_flashed_messages() %}
+                  {% if messages %}
+                    <div class="flash-msg" style="margin-top: 20px;">
+                        ✓ {{ messages[0] }}
+                    </div>
+                  {% endif %}
+                {% endwith %}
+            </div>
+
+            {% if preview %}
+            <div class="section-card">
+                <h2 style="border-left-color: var(--primary);">Dataset Preview: Head (5 Rows)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                {% for col in columns %}
+                                <th>{{ col }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in preview %}
+                            <tr>
+                                {% for value in row %}
+                                <td>{{ value }}</td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
